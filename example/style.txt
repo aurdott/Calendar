@@ -1,0 +1,58 @@
+from PySide6.QtCore import QDate
+from PySide6.QtGui import QTextCharFormat, QColor, QBrush
+
+
+class CustomCalendarStyle:
+    def __init__(self, ui_calendar):
+        super().__init__()
+        print('CustomCalendarStyle')
+        self.ui_calendar = ui_calendar
+
+        #-#1. Изменение через QTextCharFormat
+        format = QTextCharFormat()
+        format.setBackground(QBrush(QColor("yellow"))) # Цвет фона
+        format.setForeground(QBrush(QColor("red")))    # Цвет текста
+        #-#Применяем к конкретным датам
+        self.ui_calendar.calendarWidget.setDateTextFormat(QDate(2026, 1, 10), format)
+        self.ui_calendar.calendarWidget.setDateTextFormat(QDate(2026, 1, 15), format)
+        #-#2. Использование стилей (CSS) для общих элементов
+        self.ui_calendar.calendarWidget.setStyleSheet("QCalendarWidget QAbstractItemView:enabled {background-color: white; color: black;}")
+
+
+# стили всех элементов на календаре
+
+QCalendarWidget QWidget{
+background-color:magenta;
+color: green;
+
+}
+
+QCalendarWidget QToolButton{
+background-color:black;
+color: green;
+icon-size: 30px;
+}
+
+QCalendarWidget QMenu{
+background-color:magenta;
+color: green;
+
+}
+
+QCalendarWidget QAbstractItemView:enabled{
+background-color: yellow;
+color: black;
+}
+
+QCalendarWidget QAbstractItemView:disabled{
+background-color: yellow;
+color: white;
+}
+
+QCalendarWidget QMenu{
+    background-color: rgb(255, 46, 221);
+}
+
+QCalendarWidget QSpinBox{
+    background-color: black;
+}

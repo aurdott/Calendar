@@ -1,0 +1,24 @@
+[project]
+name = "PySide Project"
+
+[tool.pyside6-project]
+files = [
+        "README.md",
+        "LICENSE.md",
+        "requirements.txt",
+        "doc/README.md",
+        "doc/custom_calendar_style.md",
+        "doc/calculate_schedule.md",
+        "src/controllers/CalculateSchedule.py",
+        "src/controllers/__init__.py",
+        "src/main.py",
+        "src/ui_compiled/__init__.py",
+        "src/ui_compiled/ui_calendar.py",
+        "src/widgets/CustomCalendarStyle.py",
+        "src/widgets/__init__.py",
+        "ui/calendar.ui",
+        "src/resources/icon.png",
+        "res/calendar.png",
+        "example/style.txt",
+        "src/build",
+        ]
